@@ -1,42 +1,59 @@
-CARes18-IBN-BatchReNorm-FocalLoss(W/o. poly)+TripletPenalty(W/. augment)+Center-Continual
+## Market1501
 
-| Metric    | Acc@1  | Acc@5  | Acc@10 | mAP    |
-|-----------|--------|--------|--------|--------|
-| Regular   | 0.8631 | 0.9516 | 0.9700 | 0.6625 |
-| Efficient | 0.8667 | 0.9513 | 0.9664 | 0.6650 |
-| IBrN      | 0.8622 | 0.9477 | 0.9694 | 0.6662 |
+| Continual | Metric    | Triplet Margin | Acc@1           | mAP             |
+|-----------|-----------|----------------|-----------------|-----------------|
+| ❌         | Euclidean | 0.3            | 0.9240          | 0.7915          |
+| ❌         | Euclidean | Soft           | 0.9243 (0.9231) | 0.8030 (0.8203) |
+| ❌         | Jaccard   | 0.3            | 0.9267          | 0.8852          |
+| ❌         | Jaccard   | Soft           | 0.9279 (0.9311) | 0.8893 (0.8923) |
+| ✔️        | Jaccard   | 0.3            | 0.9463          | 0.9210          |
+| ✔️        | Jaccard   | Soft           | (0.9584)        | (0.9352)        |
 
-CARes18-IBN-BatchReNorm-FocalLoss(W/o. poly)+TripletPenalty(W/. augment)+Center
+| Use XBM | Metric    | Acc@1           | mAP             |
+|---------|-----------|-----------------|-----------------|
+| ❌       | Euclidean | (0.9231)        | (0.8203)        |
+| ✔️      | Euclidean | (0.9216/0.9311) | (0.8265/0.8453) |
+| ❌       | Jaccard   | (0.9311)        | (0.8923)        |
+| ✔️      | Jaccard   | (0.9323/0.9385) | (0.8991/0.9107) |
 
-| Metric    | Acc@1  | Acc@5  | Acc@10 | mAP    |
-|-----------|--------|--------|--------|--------|
-| Regular   | 0.8593 | 0.9507 | 0.9664 | 0.6545 |
-| Efficient | 0.8614 | 0.9507 | 0.9664 | 0.6603 |
-| IBrN      | 0.8602 | 0.9474 | 0.9685 | 0.6618 |
 
-CARes18-IBN-BatchReNorm-FocalLoss+TripletPenalty+Center-Continual
+| Use Ancillary Attribute | Metric    | Acc@1    | mAP      |
+|-------------------------|-----------|----------|----------|
+| ❌                       | Euclidean | (0.9311) | (0.8453) |
+| ✔️                      | Euclidean | (0.9349) | (0.8440) |
+| ❌                       | Jaccard   | (0.9385) | (0.9107) |
+| ✔️                      | Jaccard   | (0.9454) | (0.9127) |
 
-| Metric      | Acc@1  | Acc@5  | Acc@10 | mAP    |
-|-------------|--------|--------|--------|--------|
-| W/o. Center | 0.8587 | 0.9516 | 0.9730 | 0.6639 |
-| W/. Center  | 0.8599 | 0.9522 | 0.9727 | 0.6617 |
-| Weighted    | 0.8584 | 0.9504 | 0.9727 | 0.6607 |
+## DukeMTMC
 
-CARes18-IBN-BatchReNorm-FocalLoss+TripletPenalty+Center
+| Continual | Metric    | Triplet Margin | Acc@1           | mAP             |
+|-----------|-----------|----------------|-----------------|-----------------|
+| ❌         | Euclidean | 0.3            | 0.8182          | 0.6967          |
+| ❌         | Euclidean | Soft           | 0.8259 (0.8191) | 0.7201 (0.7437) |
+| ❌         | Jaccard   | 0.3            | 0.8532          | 0.8041          |
+| ❌         | Jaccard   | Soft           | 0.8640 (0.8748) | 0.8196 (0.8279) |
+| ✔️        | Jaccard   | 0.3            | 0.8757          | 0.8312          |
+| ✔️        | Jaccard   | Soft           | 0.8811 (0.8918) | 0.8422 (0.8530) |
 
-| Metric | Acc@1  | Acc@5  | Acc@10 | mAP    |
-|--------|--------|--------|--------|--------|
-| Value  | 0.8575 | 0.9489 | 0.9721 | 0.6546 |
+| Use Side (Co-eff=1.0) | Metric    | Acc@1           | mAP             |
+|-----------------------|-----------|-----------------|-----------------|
+| ❌                     | Euclidean | 0.8223          | 0.7134          |
+| ✔️                    | Euclidean | 0.8061          | 0.7273          |
+| ❌                     | Jaccard   | 0.8618          | 0.8108          |
+| ✔️                    | Jaccard   | 0.8694 (0.8743) | 0.8127 (0.8252) |
 
-SeRes18-IBN-BatchReNorm(Important!)-FocalLoss(W/o. poly)+TripletPenalty(W/. augment)+Center-Continual
+## Veri776
 
-| Metric | Acc@1  | Acc@5  | Acc@10 | mAP    |
-|--------|--------|--------|--------|--------|
-| Value  | 0.8625 | 0.9519 | 0.9685 | 0.6522 |
+| Use Side (Co-eff=-1.0) | Metric    | Acc@1    | mAP      |
+|------------------------|-----------|----------|----------|
+| ✔️                     | Euclidean | (0.8737) | (0.6923) |
+| ❌                      | Jaccard   | (0.9255) | (0.7394) |
+| ✔️                     | Jaccard   | (0.9249) | (0.7420) |
+| ✔️w/. continual        | Jaccard   | (0.9523) | (0.7968) |
 
-SeRes18-IBN-BatchReNorm(Important!)-FocalLoss(W/o. poly)+TripletPenalty(W/. augment)+Center; 
-[Checkpoint](https://drive.google.com/file/d/19q-RNjrT0SF0dZNVcsZZXFz9bgpcEAEr/view?usp=share_link)
-
-| Metric | Acc@1  | Acc@5  | Acc@10 | mAP    |
-|--------|--------|--------|--------|--------|
-| Value  | 0.8581 | 0.9504 | 0.9679 | 0.6433 |
+| Use XBM | Metric    | Acc@1           | mAP             |
+|---------|-----------|-----------------|-----------------|
+| ❌       | Euclidean | (0.8737)        | (0.6923)        |
+| ✔️      | Euclidean | (0.8921/0.9368) | (0.6984/0.7229) |
+| ❌       | Jaccard   | (0.9249)        | (0.7420)        |
+| ✔️      | Jaccard   | (0.9261/0.9404) | (0.7616/0.7873) |
